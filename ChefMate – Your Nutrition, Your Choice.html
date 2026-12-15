@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>ChefMate – Your Nutrition, Your Choice</title>
+<meta name="claude:search" content="ChefMate is a smart food ordering app. Users set calorie, protein, carb and fat goals plus allergies, then browse allergy-safe meals, get recommendations, order, track orders and view a nutrition dashboard. Includes an admin panel. Similar to a healthy food delivery app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#EEF3EB;--c:#fff;--t:#12261B;--m:#5B6D61;--b:#D9E3D6;--pri:#1F7A4D;--pd:#0E3B26;--acc:#F0562B}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E1913;--c:#16251C;--t:#EBF2E8;--m:#9BB0A1;--b:#27392E;--pri:#3FAE78}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0E1913;--c:#16251C;--t:#EBF2E8;--m:#9BB0A1;--b:#27392E;--pri:#3FAE78}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--t);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5}
+h1,h2,.f{font-family:'Bricolage Grotesque','DM Sans',sans-serif;letter-spacing:-.02em}
+main h1.text-2xl{font-size:2rem!important;font-weight:800}
+body .text-orange-500{color:var(--acc)!important}body .text-green-600{color:var(--pri)!important}
+.card{background:var(--c);border:1px solid var(--b);border-radius:22px;transition:transform .25s,box-shadow .25s}
+.card.h:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(14,59,38,.28)}
+.m{color:var(--m)}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:.6rem 1.2rem;font-weight:700;transition:.2s;cursor:pointer;line-height:1.3}.btn:hover{filter:brightness(.92)}
+.g{background:var(--pri)}.o{background:transparent;color:var(--t);border:1.5px solid var(--b)}.o:hover{background:var(--b);filter:none}
+input,select,textarea{background:var(--c);border:1.5px solid var(--b);border-radius:14px;padding:.6rem .85rem;width:100%;color:var(--t);font:inherit}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,a:focus-visible,.chip:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+label{font-size:.85rem;font-weight:500;display:block}label input,label select,label textarea{margin-top:.3rem}
+.pg{animation:f .35s}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.pg{animation:none}*{transition:none!important}}
+.bar{height:8px;border-radius:9px;background:var(--b);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;transition:width .8s}
+.chip{border:1.5px solid var(--b);border-radius:99px;padding:.3rem .85rem;font-size:.85rem;cursor:pointer;background:var(--c)}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.em{--r:46px;height:140px;display:flex;align-items:center;justify-content:center;font-size:3.6rem;background-image:radial-gradient(circle,rgba(255,255,255,.8) var(--r),transparent calc(var(--r) + 1px));color:#000}
+.stack{display:flex;height:8px;border-radius:9px;overflow:hidden;gap:2px}.stack i{display:block;height:100%}
+.vm{display:inline-block;width:13px;height:13px;border:1.5px solid;border-radius:3px;position:relative;vertical-align:-2px}.vm::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:currentColor}.vm.v{color:#1E9D57}.vm.n{color:#C9372C}
+#nav{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--b)}
+.navl{scrollbar-width:none}.navl a{padding:.4rem .85rem;border-radius:99px;white-space:nowrap;font-weight:500}.navl a:hover{background:var(--b)}.navl a.act{background:var(--t);color:var(--bg)}
+.cnt{display:inline-block;min-width:1.3em;text-align:center;background:var(--acc);color:#fff;border-radius:99px;font-size:.75rem;padding:0 .35em;margin-left:.2rem}
+.hero{background:var(--pd);color:#fff;border-radius:32px;padding:clamp(1.5rem,5vw,4rem);display:grid;gap:2rem;align-items:center}
+@media(min-width:800px){.hero{grid-template-columns:1.2fr .8fr}}
+.hero h1{font-size:clamp(2.3rem,5.5vw,4rem);line-height:1.02;font-weight:800}
+.hero p{color:#CFE5D6;max-width:34rem;margin-top:1rem;font-size:1.05rem}
+.hero .o{color:#fff;border-color:#ffffff55}.hero .o:hover{background:#ffffff22}
+.plate{color:var(--t);padding:1.25rem}
+#toast{border-radius:999px!important;background:var(--pd)!important}
+</style></head><body>
+<div id="nav" class="sticky top-0 z-20"></div>
+<main id="app" class="max-w-6xl mx-auto p-4 pg"></main>
+<div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-green-700 text-white px-4 py-2 rounded-xl hidden z-30"></div>
+<footer class="text-center m text-sm py-10">© ChefMate. Your nutrition, your choice.</footer>
+<script>
+const ALG=['Peanuts','Tree nuts','Milk','Eggs','Gluten','Soy','Fish','Shellfish','Sesame'];
+const seedF=[
+['Grilled Chicken Bowl','Bowls','🍗',0,520,45,48,14,'chicken breast,brown rice,broccoli,olive oil','',9.5],
+['Paneer Tikka Wrap','Wraps','🌯',1,480,26,44,22,'paneer,wheat tortilla,bell pepper,yogurt','Milk,Gluten',8.5],
+['Quinoa Veggie Salad','Salads','🥗',1,360,14,52,10,'quinoa,cucumber,tomato,chickpeas,lemon','',7.5],
+['Salmon & Sweet Potato','Bowls','🐟',0,610,42,45,26,'salmon,sweet potato,spinach,olive oil','Fish',12.9],
+['Peanut Butter Oat Bowl','Breakfast','🥜',1,450,18,52,19,'oats,peanut butter,banana,honey','Peanuts',6.5],
+['Egg White Omelette','Breakfast','🍳',0,280,30,6,14,'egg whites,spinach,mushroom,cheese','Eggs,Milk',6.9],
+['Tofu Stir Fry','Bowls','🥘',1,400,24,38,17,'tofu,soy sauce,broccoli,carrot,rice','Soy',8.9],
+['Greek Yogurt Parfait','Snacks','🍨',1,260,20,30,6,'greek yogurt,berries,granola,honey','Milk,Gluten',5.5],
+['Shrimp Garlic Pasta','Mains','🍤',0,640,38,70,20,'shrimp,wheat pasta,garlic,olive oil','Shellfish,Gluten',13.5],
+['Lentil Dal & Rice','Mains','🍛',1,430,22,70,7,'red lentils,basmati rice,turmeric,tomato','',7.9],
+['Turkey Avocado Sandwich','Wraps','🥪',0,470,34,40,19,'turkey,whole wheat bread,avocado,lettuce','Gluten',8.9],
+['Protein Smoothie','Drinks','🥤',1,300,32,28,5,'whey protein,milk,banana,almond butter','Milk,Tree nuts',6.5],
+['Chickpea Hummus Plate','Snacks','🧆',1,340,13,38,16,'chickpeas,tahini,olive oil,carrot sticks','Sesame',6.9],
+['Lean Beef Steak Plate','Mains','🥩',0,580,52,30,28,'beef sirloin,roast potato,green beans','',15.9],
+['Vegan Buddha Bowl','Bowls','🥑',1,410,16,55,14,'brown rice,avocado,edamame,kale,carrot','Soy',9.9],
+['Fresh Fruit Bowl','Snacks','🍓',1,180,3,44,1,'strawberry,mango,kiwi,orange','',4.9]];
+const seed=()=>({s:null,cart:[],cats:['Bowls','Wraps','Salads','Breakfast','Mains','Snacks','Drinks'],
+foods:seedF.map((a,i)=>({id:i+1,n:a[0],cat:a[1],e:a[2],v:!!a[3],k:a[4],p:a[5],c:a[6],f:a[7],ing:a[8],al:a[9]?a[9].split(','):[],pr:a[10]})),
+users:[{id:1,name:'Admin',email:'admin@chefmate.com',pw:'ADMIN',admin:1,nu:{}}],orders:[]});
+let D;try{D=JSON.parse(localStorage.getItem('cm'))}catch(e){}D=D||seed();
+const fm=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const save=()=>{try{localStorage.setItem('cm',JSON.stringify(D))}catch(e){}};
+if(D.cur!='INR'){D.foods.forEach(f=>f.pr=Math.round(f.pr*8.5)*10);D.orders.forEach(o=>{o.total=Math.round(o.total*85);o.items.forEach(i=>i.pr=Math.round(i.pr*85))});D.cur='INR';save()}
+const NEWF=[
+['Rajma Rice Bowl','Bowls','🍚',1,450,20,72,8,'kidney beans,basmati rice,tomato,onion,cumin','',190],
+['Teriyaki Chicken Bowl','Bowls','🍱',0,530,42,55,14,'chicken,brown rice,broccoli,teriyaki sauce','Soy,Gluten,Sesame',260],
+['Falafel Mediterranean Bowl','Bowls','🥙',1,470,17,58,18,'falafel,quinoa,cucumber,hummus,olives','Sesame',230],
+['Chicken Caesar Wrap','Wraps','🌯',0,510,36,42,22,'chicken,wheat tortilla,romaine,parmesan,yogurt dressing','Gluten,Milk',230],
+['Veg Hummus Wrap','Wraps','🥙',1,420,15,55,15,'whole wheat tortilla,hummus,cucumber,carrot,lettuce','Gluten,Sesame',180],
+['Grilled Paneer Salad','Salads','🥗',1,380,24,14,25,'paneer,lettuce,cucumber,tomato,lemon','Milk',210],
+['Tuna Sweet Corn Salad','Salads','🐟',0,330,32,24,10,'tuna,sweet corn,lettuce,lemon,olive oil','Fish',250],
+['Sprouts Chaat Salad','Salads','🥗',1,240,14,38,4,'moong sprouts,tomato,onion,cucumber,lemon','',140],
+['Veggie Masala Oats','Breakfast','🥣',1,290,10,46,7,'oats,carrot,peas,onion,spices','',130],
+['Avocado Egg Toast','Breakfast','🍞',0,400,18,34,22,'whole wheat bread,avocado,egg,lemon','Eggs,Gluten',190],
+['Moong Dal Chilla','Breakfast','🥞',1,260,16,34,6,'moong dal,onion,coriander,green chili','',120],
+['Berry Overnight Oats','Breakfast','🫐',1,340,14,48,10,'oats,milk,chia seeds,blueberries,honey','Milk',170],
+['Butter Chicken & Roti','Mains','🍗',0,620,40,50,28,'chicken,tomato,butter,cream,whole wheat roti','Milk,Gluten',280],
+['Palak Paneer & Rice','Mains','🥬',1,520,24,58,20,'spinach,paneer,basmati rice,garlic','Milk',220],
+['Grilled Fish & Veggies','Mains','🐟',0,450,44,18,22,'basa fish,zucchini,bell pepper,olive oil,lemon','Fish',290],
+['Veg Hakka Noodles','Mains','🍜',1,480,12,74,15,'wheat noodles,cabbage,carrot,soy sauce,garlic','Gluten,Soy',170],
+['Chicken Biryani','Mains','🍛',0,650,36,78,20,'chicken,basmati rice,yogurt,onion,spices','Milk',250],
+['Tomato Basil Soup','Soups','🍅',1,140,4,22,4,'tomato,basil,garlic,olive oil','',110],
+['Chicken Clear Soup','Soups','🍲',0,160,18,8,5,'chicken,carrot,celery,ginger,pepper','',140],
+['Sweet Corn Veg Soup','Soups','🌽',1,190,6,34,3,'sweet corn,carrot,beans,ginger','',120],
+['Roasted Sweet Potato','Sides','🍠',1,220,3,40,6,'sweet potato,olive oil,paprika','',110],
+['Broccoli & Almonds','Sides','🥦',1,150,7,10,10,'broccoli,almonds,garlic,olive oil','Tree nuts',120],
+['Boiled Egg Trio','Sides','🥚',0,210,18,2,14,'eggs,pepper,salt','Eggs',90],
+['Cold Brew Coffee','Drinks','☕',1,20,1,3,0,'coffee,water,ice','',120],
+['Coconut Water','Drinks','🥥',1,60,1,14,0,'coconut water','',80],
+['Mango Lassi','Drinks','🥭',1,240,8,40,5,'yogurt,mango,sugar','Milk',110],
+['Green Detox Juice','Drinks','🧃',1,90,2,20,0,'cucumber,spinach,apple,lemon,mint','',130],
+['Dark Chocolate Mousse','Desserts','🍫',1,220,5,22,13,'dark chocolate,cream,cocoa','Milk',150],
+['Baked Apple Cinnamon','Desserts','🍎',1,160,1,36,2,'apple,cinnamon,honey,oats','',110],
+['Chia Pudding','Desserts','🍮',1,210,8,22,11,'chia seeds,almond milk,honey,vanilla','Tree nuts',140],
+['Date & Walnut Energy Balls','Desserts','🍪',1,190,5,26,8,'dates,walnuts,oats,cocoa','Tree nuts',100]];
+if((D.v||0)<2){NEWF.forEach((a,i)=>{if(!D.foods.some(x=>x.n==a[0]))D.foods.push({id:101+i,n:a[0],cat:a[1],e:a[2],v:!!a[3],k:a[4],p:a[5],c:a[6],f:a[7],ing:a[8],al:a[9]?a[9].split(','):[],pr:a[10]})});['Soups','Sides','Desserts'].forEach(c=>{if(!D.cats.includes(c))D.cats.push(c)});D.v=2;save()}
+const IND=[
+['Idli Sambar (3 pcs)','South Indian','🍚',1,280,10,54,3,'rice,urad dal,toor dal,vegetables,tamarind','',110],
+['Masala Dosa','South Indian','🥞',1,380,9,62,11,'rice,urad dal,potato,onion,mustard seeds','',140],
+['Ragi Dosa','South Indian','🥞',1,260,8,46,5,'ragi flour,onion,curry leaves,cumin','',130],
+['Vegetable Uttapam','South Indian','🥞',1,310,10,52,7,'rice,urad dal,tomato,onion,carrot','',130],
+['Curd Rice','South Indian','🍚',1,320,9,52,8,'rice,yogurt,mustard seeds,curry leaves','Milk',110],
+['Lemon Rice','South Indian','🍋',1,360,7,66,8,'rice,lemon,turmeric,peanuts,curry leaves','Peanuts',110],
+['Chicken Chettinad & Rice','South Indian','🍗',0,590,38,62,20,'chicken,basmati rice,coconut,black pepper,curry leaves','',260],
+['Kerala Fish Curry & Rice','South Indian','🐟',0,520,34,58,16,'fish,rice,coconut,tamarind,curry leaves','Fish',280],
+['Pav Bhaji','Street Food','🍞',1,450,12,68,15,'potato,peas,tomato,butter,pav bread','Milk,Gluten',140],
+['Chicken Tikka Roll','Street Food','🌯',0,480,34,44,18,'chicken,whole wheat roti,onion,mint chutney,yogurt','Gluten,Milk',190],
+['Paneer Tikka Skewers','Street Food','🍢',1,340,22,10,24,'paneer,bell pepper,onion,yogurt,spices','Milk',200],
+['Sprouts Bhel','Street Food','🥗',1,230,9,40,4,'puffed rice,sprouts,tomato,onion,lemon','',100],
+['Egg Bhurji & Pav','Street Food','🍳',0,420,20,40,20,'eggs,onion,tomato,pav bread','Eggs,Gluten',130],
+['Veg Thali','Thali','🍱',1,680,24,98,20,'roti,dal,mixed veg curry,rice,curd,salad','Gluten,Milk',220],
+['Non-Veg Thali','Thali','🍱',0,760,44,88,24,'roti,chicken curry,dal,rice,salad','Gluten',290],
+['Dal Tadka & Jeera Rice','Mains','🍛',1,460,18,76,8,'toor dal,basmati rice,cumin,garlic,ghee','Milk',160],
+['Chana Masala & Roti','Mains','🫘',1,480,20,72,12,'chickpeas,tomato,onion,whole wheat roti','Gluten',170],
+['Aloo Gobi & Roti','Mains','🥔',1,400,11,62,12,'potato,cauliflower,whole wheat roti,turmeric','Gluten',150],
+['Mutton Rogan Josh','Mains','🍖',0,610,42,40,30,'mutton,yogurt,kashmiri chili,basmati rice','Milk',330],
+['Egg Curry & Rice','Mains','🍳',0,520,24,62,18,'eggs,tomato,onion,basmati rice','Eggs',170],
+['Tandoori Chicken','Mains','🍗',0,360,46,6,16,'chicken,yogurt,tandoori masala,lemon','Milk',260],
+['Vegetable Poha','Breakfast','🍛',1,270,6,48,6,'flattened rice,peas,onion,turmeric,peanuts','Peanuts',100],
+['Methi Thepla (3 pcs)','Breakfast','🫓',1,330,9,48,11,'whole wheat flour,fenugreek,yogurt,sesame','Gluten,Milk,Sesame',120],
+['Dhokla','Snacks','🟨',1,220,9,34,5,'gram flour,yogurt,mustard seeds,lemon','Milk',110],
+['Roasted Makhana','Snacks','🍿',1,150,4,22,5,'fox nuts,ghee,pepper','Milk',90],
+['Masala Chai','Drinks','🍵',1,120,4,16,4,'tea,milk,ginger,cardamom','Milk',60],
+['Chaas (Buttermilk)','Drinks','🥛',1,60,3,6,2,'yogurt,cumin,mint,salt','Milk',60],
+['Rice Kheer','Desserts','🍚',1,260,7,42,8,'rice,milk,cardamom,jaggery','Milk',120],
+['Gajar Halwa','Desserts','🥕',1,280,6,38,12,'carrot,milk,ghee,cardamom,almonds','Milk,Tree nuts',130]];
+if((D.v||0)<3){IND.forEach((a,i)=>{if(!D.foods.some(x=>x.n==a[0]))D.foods.push({id:201+i,n:a[0],cat:a[1],e:a[2],v:!!a[3],k:a[4],p:a[5],c:a[6],f:a[7],ing:a[8],al:a[9]?a[9].split(','):[],pr:a[10]})});['South Indian','Street Food','Thali'].forEach(c=>{if(!D.cats.includes(c))D.cats.push(c)});D.v=3;save()}
+const CUIS=['Indian','Italian','Chinese','Mexican','Japanese','Thai','Mediterranean','Continental'];
+const CU={Indian:`Vada Pav|Street Food|🍔|1|290|7|44|10|potato,gram flour,pav bread,garlic chutney|Gluten|60
+Samosa (2 pcs)|Street Food|🥟|1|300|6|34|16|potato,peas,refined flour,spices|Gluten|60
+Pani Puri|Street Food|🥣|1|220|4|40|5|semolina puri,potato,chickpeas,mint water|Gluten|70
+Dahi Puri|Street Food|🥣|1|260|7|38|8|semolina puri,yogurt,potato,tamarind|Gluten,Milk|80
+Bhel Puri|Street Food|🥗|1|250|5|42|7|puffed rice,sev,onion,tomato,tamarind||70
+Aloo Tikki Chaat|Street Food|🥔|1|320|7|44|13|potato,yogurt,chickpeas,tamarind|Milk|90
+Papdi Chaat|Street Food|🥣|1|340|8|46|14|papdi,yogurt,chickpeas,tamarind|Gluten,Milk|90
+Paneer Kathi Roll|Street Food|🌯|1|460|18|50|20|paneer,paratha,onion,chutney|Gluten,Milk|150
+Egg Roll|Street Food|🌯|0|420|16|44|20|egg,paratha,onion,chili sauce|Eggs,Gluten|110
+Chole Bhature|Street Food|🫓|1|700|18|88|30|chickpeas,refined flour,yogurt,spices|Gluten,Milk|160
+Kachori Sabzi|Street Food|🥟|1|420|10|50|20|lentil,refined flour,potato curry|Gluten|90
+Misal Pav|Street Food|🍛|1|450|16|62|15|sprouts,onion,pav bread,spicy gravy|Gluten|120
+Medu Vada (2 pcs)|South Indian|🍩|1|280|10|30|14|urad dal,black pepper,curry leaves||80
+Jhalmuri|Street Food|🥣|1|240|5|40|7|puffed rice,peanuts,onion,mustard oil|Peanuts|70
+Veg Momos|Street Food|🥟|1|260|8|42|6|refined flour,cabbage,carrot,ginger|Gluten|110
+Chicken Momos|Street Food|🥟|0|300|16|38|8|refined flour,chicken,ginger,garlic|Gluten|130
+Chicken 65|Street Food|🍗|0|420|30|14|26|chicken,curd,curry leaves,chili|Milk|220
+Amritsari Fish Fry|Street Food|🐟|0|380|28|18|20|fish,gram flour,ajwain,lemon|Fish|260
+Dal Makhani|Mains|🍛|1|420|16|46|18|black lentils,kidney beans,butter,cream|Milk|180
+Shahi Paneer|Mains|🍛|1|480|20|16|36|paneer,tomato,cream,cashews|Milk,Tree nuts|230
+Kadhai Paneer|Mains|🍛|1|440|22|14|32|paneer,bell pepper,tomato,spices|Milk|220
+Paneer Butter Masala|Mains|🍛|1|500|20|18|38|paneer,tomato,butter,cream|Milk|230
+Matar Paneer|Mains|🍛|1|410|19|20|28|paneer,peas,tomato,onion|Milk|210
+Malai Kofta|Mains|🍛|1|520|14|34|36|potato,paneer,cream,cashews|Milk,Tree nuts|240
+Baingan Bharta|Mains|🍆|1|220|5|22|13|roasted eggplant,onion,tomato,garlic||160
+Bhindi Masala|Mains|🍛|1|200|4|18|13|okra,onion,tomato,spices||150
+Mixed Veg Curry|Mains|🥘|1|240|6|26|12|mixed vegetables,tomato,onion,spices||150
+Sarson ka Saag & Makki Roti|Mains|🥬|1|480|13|62|20|mustard greens,corn flour roti,butter|Milk|190
+Kadhi Pakora & Rice|Mains|🍛|1|450|13|64|15|yogurt,gram flour,basmati rice|Milk|170
+Chicken Tikka Masala|Mains|🍗|0|520|38|18|32|chicken,tomato,cream,spices|Milk|280
+Chicken Korma|Mains|🍗|0|540|36|14|38|chicken,yogurt,cashews,onion|Milk,Tree nuts|290
+Kadai Chicken|Mains|🍗|0|440|38|12|26|chicken,bell pepper,tomato,spices||260
+Chicken Curry & Rice|Mains|🍛|0|560|34|66|16|chicken,basmati rice,onion,tomato||220
+Keema Matar|Mains|🍖|0|480|32|14|32|minced mutton,peas,onion,tomato||300
+Goan Prawn Curry|Mains|🍤|0|420|30|16|26|prawns,coconut,tamarind,chili|Shellfish|340
+Fish Tikka|Mains|🐟|0|300|34|6|15|fish,yogurt,ajwain,lemon|Fish,Milk|290
+Murg Malai Tikka|Mains|🍗|0|360|38|6|20|chicken,cream,cheese,cardamom|Milk|270
+Egg Biryani|Mains|🍛|0|560|22|78|18|eggs,basmati rice,onion,yogurt|Eggs,Milk|190
+Veg Biryani|Mains|🍛|1|480|11|82|12|basmati rice,mixed vegetables,yogurt|Milk|180
+Hyderabadi Mutton Biryani|Mains|🍛|0|720|36|80|26|mutton,basmati rice,yogurt,spices|Milk|370
+Vegetable Pulao|Mains|🍚|1|380|8|68|8|basmati rice,peas,carrot,spices||140
+Dal Khichdi|Mains|🍲|1|380|14|62|8|rice,moong dal,ghee,turmeric|Milk|130
+Undhiyu|Mains|🥘|1|340|9|38|17|mixed vegetables,fenugreek dumplings,sesame|Sesame|170
+Litti Chokha|Mains|🥔|1|440|14|64|14|wheat,sattu,roasted eggplant,ghee|Gluten,Milk|140
+Macher Jhol (Bengali Fish Curry)|Mains|🐟|0|360|32|14|18|rohu fish,potato,mustard oil,turmeric|Fish|280
+Hyderabadi Haleem|Mains|🍲|0|520|36|42|22|mutton,wheat,lentils,ghee|Gluten,Milk|300
+Jeera Rice|Sides|🍚|1|260|5|52|4|basmati rice,cumin||90
+Tandoori Roti (2 pcs)|Sides|🫓|1|220|8|44|2|whole wheat flour|Gluten|40
+Butter Naan|Sides|🫓|1|300|8|50|8|refined flour,butter,yogurt|Gluten,Milk|60
+Raita|Sides|🥣|1|90|4|8|4|yogurt,cucumber,cumin|Milk|50
+Aloo Paratha & Curd|Breakfast|🫓|1|420|11|58|16|whole wheat flour,potato,yogurt,butter|Gluten,Milk|110
+Upma|Breakfast|🍚|1|250|6|40|7|semolina,onion,mustard seeds,curry leaves|Gluten|80
+Sabudana Khichdi|Breakfast|🍚|1|340|4|56|11|tapioca pearls,peanuts,potato,cumin|Peanuts|100
+Pongal|South Indian|🍚|1|330|9|50|10|rice,moong dal,ghee,black pepper|Milk|110
+Bisi Bele Bath|South Indian|🍛|1|420|12|68|10|rice,toor dal,vegetables,tamarind||140
+Sambar Rice|South Indian|🍛|1|380|11|66|7|rice,toor dal,vegetables,tamarind||120
+Mulligatawny Soup|Soups|🍲|0|210|12|22|8|lentils,chicken,apple,curry spices||140
+Hara Bhara Kabab|Snacks|🥬|1|240|9|26|11|spinach,peas,potato,spices||140
+Roasted Chana|Snacks|🫘|1|180|10|28|4|chickpeas,spices||50
+Gulab Jamun (2 pcs)|Desserts|🍡|1|300|5|44|12|milk solids,sugar syrup,cardamom,flour|Milk,Gluten|90
+Jalebi|Desserts|🥨|1|350|3|62|11|refined flour,sugar syrup,saffron|Gluten|80
+Rasmalai (2 pcs)|Desserts|🍮|1|280|9|32|13|milk,paneer,sugar,pistachio|Milk,Tree nuts|120
+Rosogolla|Desserts|🍡|1|230|6|38|6|milk,sugar syrup|Milk|90
+Kulfi|Desserts|🍦|1|240|6|28|12|milk,sugar,cardamom,pistachio|Milk,Tree nuts|90
+Sweet Lassi|Drinks|🥛|1|260|8|42|6|yogurt,sugar,cardamom|Milk|90
+Nimbu Pani|Drinks|🍋|1|60|0|15|0|lemon,water,salt,sugar||50
+Filter Coffee|Drinks|☕|1|90|3|10|4|coffee,milk,sugar|Milk|60`,
+Italian:`Margherita Pizza (2 slices)|Mains|🍕|1|520|22|62|20|pizza dough,tomato,mozzarella,basil|Gluten,Milk|320
+Penne Arrabbiata|Mains|🍝|1|480|14|78|12|penne,tomato,garlic,chili,olive oil|Gluten|280
+Chicken Alfredo Pasta|Mains|🍝|0|640|36|62|26|pasta,chicken,cream,parmesan|Gluten,Milk|340
+Pasta Primavera|Mains|🍝|1|450|14|70|12|pasta,zucchini,bell pepper,olive oil|Gluten|270
+Caprese Salad|Salads|🥗|1|280|14|6|22|tomato,mozzarella,basil,olive oil|Milk|260
+Minestrone Soup|Soups|🍲|1|180|8|28|4|beans,carrot,celery,tomato||180
+Bruschetta (3 pcs)|Snacks|🍞|1|240|7|34|8|bread,tomato,basil,garlic|Gluten|180
+Tiramisu|Desserts|🍰|1|380|7|40|21|mascarpone,coffee,cocoa,ladyfingers|Milk,Gluten,Eggs|280`,
+Chinese:`Veg Manchurian & Fried Rice|Mains|🍚|1|560|11|82|20|cabbage,carrot,rice,soy sauce|Soy,Gluten|200
+Chicken Fried Rice|Mains|🍚|0|520|26|72|14|rice,chicken,egg,spring onion|Eggs,Soy|220
+Kung Pao Chicken|Mains|🍗|0|480|34|26|26|chicken,peanuts,bell pepper,soy sauce|Peanuts,Soy|290
+Steamed Veg Dumplings|Snacks|🥟|1|240|8|38|5|wheat wrapper,cabbage,mushroom,soy sauce|Gluten,Soy|200
+Hot & Sour Soup|Soups|🍲|0|150|9|16|5|mushroom,tofu,egg,vinegar|Soy,Eggs|160
+Garlic Broccoli Stir-fry|Sides|🥦|1|140|6|12|8|broccoli,garlic,soy sauce|Soy|170
+Chicken Chow Mein|Mains|🍜|0|540|28|68|16|noodles,chicken,cabbage,soy sauce|Gluten,Soy|240`,
+Mexican:`Chicken Burrito Bowl|Bowls|🥙|0|560|40|62|16|chicken,rice,black beans,corn,salsa||290
+Veg Burrito|Wraps|🌯|1|500|16|76|14|tortilla,beans,rice,corn,guacamole|Gluten|240
+Chicken Tacos (3 pcs)|Mains|🌮|0|480|32|45|18|corn tortilla,chicken,salsa,lettuce||260
+Black Bean Quesadilla|Mains|🧀|1|520|22|52|24|tortilla,beans,cheese,peppers|Gluten,Milk|250
+Guacamole & Nachos|Snacks|🥑|1|380|6|40|22|avocado,corn chips,lime,tomato||220
+Chicken Fajita Plate|Mains|🍗|0|450|38|28|20|chicken,bell pepper,onion,tortilla|Gluten|290
+Mexican Rice & Beans|Sides|🍚|1|340|11|62|5|rice,black beans,tomato||160`,
+Japanese:`Veg Sushi Rolls (8 pcs)|Mains|🍣|1|320|7|62|4|rice,cucumber,avocado,nori||300
+Salmon Sushi Rolls (8 pcs)|Mains|🍣|0|380|20|52|9|rice,salmon,nori,cucumber|Fish|380
+Miso Soup|Soups|🍲|1|80|6|8|3|miso,tofu,seaweed|Soy|140
+Chicken Yakitori (4 sticks)|Mains|🍢|0|340|34|14|15|chicken,soy sauce,mirin|Soy|300
+Veg Ramen|Mains|🍜|1|450|14|68|12|noodles,mushroom,miso,spinach|Gluten,Soy|320
+Edamame|Sides|🫛|1|160|14|12|7|edamame,sea salt|Soy|150
+Teriyaki Tofu Bowl|Bowls|🍱|1|480|22|64|14|tofu,rice,teriyaki sauce,broccoli|Soy,Gluten,Sesame|260`,
+Thai:`Green Curry Chicken & Rice|Mains|🍛|0|560|34|60|20|chicken,coconut,thai basil,rice||310
+Veg Pad Thai|Mains|🍜|1|520|14|78|16|rice noodles,tofu,peanuts,lime|Peanuts,Soy|290
+Tom Yum Soup|Soups|🍲|0|120|12|10|4|shrimp,lemongrass,mushroom,lime|Shellfish|220
+Thai Papaya Salad|Salads|🥗|1|140|4|24|4|green papaya,tomato,peanuts,lime|Peanuts|180
+Red Curry Veg & Rice|Mains|🍛|1|480|10|70|16|mixed vegetables,coconut,rice,red curry paste||260
+Chicken Satay (4 sticks)|Snacks|🍢|0|300|28|10|16|chicken,peanuts,coconut,turmeric|Peanuts|240
+Mango Sticky Rice|Desserts|🥭|1|340|5|70|6|glutinous rice,mango,coconut||200`,
+Mediterranean:`Greek Salad|Salads|🥗|1|240|8|12|18|cucumber,tomato,olives,feta|Milk|250
+Chicken Shawarma Plate|Mains|🥙|0|560|40|48|22|chicken,pita,garlic sauce,pickles|Gluten|290
+Falafel Pita|Wraps|🥙|1|480|16|62|18|falafel,pita,tahini,tomato|Gluten,Sesame|230
+Baba Ganoush & Pita|Snacks|🍆|1|260|6|30|13|eggplant,tahini,pita,lemon|Gluten,Sesame|210
+Chicken Souvlaki|Mains|🍢|0|420|38|26|18|chicken,pita,yogurt,oregano|Gluten,Milk|290
+Mediterranean Lentil Soup|Soups|🍲|1|190|11|30|3|red lentils,carrot,lemon,cumin||150`};
+if((D.v||0)<4){const OV={'Tofu Stir Fry':'Chinese','Shrimp Garlic Pasta':'Italian','Greek Yogurt Parfait':'Mediterranean','Chickpea Hummus Plate':'Mediterranean','Teriyaki Chicken Bowl':'Japanese','Falafel Mediterranean Bowl':'Mediterranean','Veg Hummus Wrap':'Mediterranean','Veg Hakka Noodles':'Chinese','Tomato Basil Soup':'Italian','Chicken Clear Soup':'Chinese','Sweet Corn Veg Soup':'Chinese'},IN=['Paneer Tikka Wrap','Lentil Dal & Rice','Rajma Rice Bowl','Grilled Paneer Salad','Sprouts Chaat Salad','Veggie Masala Oats','Moong Dal Chilla','Butter Chicken & Roti','Palak Paneer & Rice','Chicken Biryani','Coconut Water','Mango Lassi'];
+D.foods.forEach(f=>{if(!f.cu)f.cu=OV[f.n]||(IN.includes(f.n)||IND.some(a=>a[0]==f.n)?'Indian':'Continental')});
+let n=301;Object.entries(CU).forEach(([cu,t])=>t.split('\n').forEach(l=>{const a=l.split('|');if(!D.foods.some(x=>x.n==a[0]))D.foods.push({id:n,n:a[0],cat:a[1],e:a[2],v:a[3]=='1',k:+a[4],p:+a[5],c:+a[6],f:+a[7],ing:a[8],al:a[9]?a[9].split(','):[],pr:+a[10],cu});n++;if(!D.cats.includes(a[1]))D.cats.push(a[1])}));D.v=4;save()}
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const me=()=>D.users.find(u=>u.id==D.s),$=s=>document.querySelector(s);
+const sha=async s=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cm'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(s)}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.add('hidden'),2200)};
+const go=r=>{location.hash=r};
+// ---- nutrition logic
+const al=u=>(u&&u.nu&&u.nu.al)||[];
+const safe=(f,u)=>{const a=al(u);const txt=(f.ing+' '+f.n).toLowerCase();return !a.some(x=>f.al.includes(x)||txt.includes(x.toLowerCase().replace(/s$/,'')))};
+const dietOk=(f,u)=>!(u&&u.nu&&u.nu.veg==='veg'&&!f.v);
+const today=()=>new Date().toDateString();
+const intake=u=>{const t={k:0,p:0,c:0,f:0};D.orders.filter(o=>o.uid==u.id&&new Date(o.date).toDateString()==today()&&o.st>=0).forEach(o=>o.items.forEach(i=>{const f=D.foods.find(x=>x.id==i.id)||i;t.k+=f.k*i.q;t.p+=f.p*i.q;t.c+=f.c*i.q;t.f+=f.f*i.q}));return t};
+const recs=u=>{const n=u.nu||{},t={k:n.k||2000,p:n.p||100,c:n.c||250,f:n.f||65},i=intake(u);
+const rem={k:Math.max(t.k-i.k,200),p:Math.max(t.p-i.p,10)},tgt={k:rem.k/(i.k>0?2:3),p:rem.p/(i.k>0?2:3)};
+return D.foods.filter(f=>safe(f,u)&&dietOk(f,u)).map(f=>{let s=-Math.abs(f.k-tgt.k)/tgt.k-Math.abs(f.p-tgt.p)/tgt.p;
+if(n.pref==='hp')s+=f.p/f.k*8;if(n.pref==='lc')s-=f.c/f.k*6;if(n.pref==='lf')s-=f.f/f.k*8;if(n.goal==='muscle')s+=f.p/f.k*4;if(n.goal==='lose')s-=f.k/tgt.k*.5;return{f,s}}).sort((a,b)=>b.s-a.s).map(x=>x.f)};
+// ---- UI pieces
+const logo=`<svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#1F7A4D"/><path d="M11 22a5 5 0 0 1 3-9 6 6 0 0 1 12 0 5 5 0 0 1 3 9v4H11z" fill="#fff"/><path d="M26 8c6 0 8 5 8 5s-6 1-8-5z" fill="#F0562B"/></svg>`;
+const bar=(v,m,col)=>`<div class="bar"><i style="width:${Math.min(100,m?v/m*100:0)}%;background:${col}"></i></div>`;
+function nav(){const u=me(),h=(location.hash||'#home').slice(1),L=[['home','Home'],['menu','Menu'],['recs','For you'],['dashboard','Dashboard'],['orders','Orders'],['about','About'],['contact','Contact']];
+if(u&&u.admin)L.push(['admin','Admin']);
+$('#nav').innerHTML=`<div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-2 flex-wrap"><a href="#home" class="flex items-center gap-2 f font-extrabold text-xl mr-2">${logo}<span>Chef<span style="color:var(--acc)">Mate</span></span></a>
+<nav class="navl flex gap-1 text-sm flex-1 overflow-x-auto order-last w-full md:order-none md:w-auto md:justify-center">${L.map(l=>`<a class="${h==l[0]?'act':''}" href="#${l[0]}">${l[1]}</a>`).join('')}</nav>
+<a href="#cart" class="btn o ml-auto md:ml-0" aria-label="Cart">🛒<span class="cnt">${D.cart.reduce((a,i)=>a+i.q,0)}</span></a>
+${u?`<a href="#profile" class="btn g">${E(u.name.split(' ')[0])}</a><button class="btn o" onclick="out()">Log out</button>`:`<a href="#login" class="btn">Log in</a>`}</div>`}
+const TINT=['#CFE8C4','#FFDDB8','#DDEAA8','#FAD2CB','#C6E0EC','#F3E0A0','#DCD2F0','#F6CFDD','#C9E6E0','#E8D9C4'],tint=c=>TINT[Math.max(0,D.cats.indexOf(c))%10];
+const vtag=f=>`<i class="vm ${f.v?'v':'n'}"></i> ${f.v?'Veg':'Non-veg'}`;
+const fcard=f=>{const t=f.p*4+f.c*4+f.f*9||1;return`<div class="card h overflow-hidden flex flex-col"><a href="#food-${f.id}" aria-label="${E(f.n)}"><div class="em" style="background-color:${tint(f.cat)}">${f.e}</div></a><div class="p-4 flex flex-col gap-3 flex-1"><div><div class="flex justify-between gap-2 items-start"><a href="#food-${f.id}" class="f font-bold leading-snug">${E(f.n)}</a><span class="f font-bold" style="color:var(--acc)">${fm(f.pr)}</span></div><div class="text-xs m mt-1">${vtag(f)} · ${E(f.cu||'Continental')} · ${E(f.cat)}</div></div>
+<div><div class="stack"><i style="width:${f.p*4/t*100}%;background:var(--pri)"></i><i style="width:${f.c*4/t*100}%;background:#E9B72F"></i><i style="width:${f.f*9/t*100}%;background:var(--acc)"></i></div><div class="text-xs m mt-2"><b style="color:var(--t)">${f.k} kcal</b> · ${f.p}g protein · ${f.c}g carbs · ${f.f}g fat</div></div>
+<button class="btn w-full mt-auto" onclick="add(${f.id})">Add to cart</button></div></div>`};
+// ---- actions
+function add(id){const f=D.foods.find(x=>x.id==id);if(!safe(f,me())){toast('⚠ Contains your allergen');return}const i=D.cart.find(x=>x.id==id);i?i.q++:D.cart.push({id,q:1});save();nav();toast('Added to cart')}
+const qty=(id,d)=>{const i=D.cart.find(x=>x.id==id);i.q+=d;if(i.q<1)D.cart=D.cart.filter(x=>x.id!=id);save();R()};
+const rm=id=>{D.cart=D.cart.filter(x=>x.id!=id);save();R()};
+const out=()=>{D.s=null;save();go('home');R()};
+async function doAuth(e,mode){e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),h=await sha(d.pw),er=$('#err');
+if(mode=='s'){if(D.users.some(u=>u.email==d.email.toLowerCase())){er.textContent='Email already registered';return}
+const u={id:Date.now(),name:d.name.trim(),email:d.email.toLowerCase(),pw:h,nu:{}};D.users.push(u);D.s=u.id;save();go('nutrition')}
+else{const u=D.users.find(x=>x.email==d.email.toLowerCase()&&(x.pw==h||(x.pw=='ADMIN'&&d.pw=='Admin@123')));if(!u){er.textContent='Invalid email or password';return}D.s=u.id;save();go(u.admin?'admin':'dashboard')}R()}
+function saveNu(e){e.preventDefault();const f=e.target,u=me(),g=n=>f[n].value;
+u.nu={k:+g('k'),p:+g('p'),c:+g('c'),f:+g('f'),veg:g('veg'),pref:g('pref'),goal:g('goal'),al:[...f.querySelectorAll('.chip.on')].map(c=>c.dataset.a)};save();toast('Nutrition profile saved ✓');go('recs')}
+function saveProf(e){e.preventDefault();const u=me(),f=e.target;u.name=f.name.value.trim();u.phone=f.phone.value;u.addr=f.addr.value;save();nav();toast('Profile updated')}
+function place(e){e.preventDefault();const u=me(),f=e.target,er=$('#err');
+if(f.pay.value=='card'){if(!/^\d{16}$/.test(f.num.value.replace(/\s/g,''))){er.textContent='Card number must be 16 digits';return}if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(f.exp.value)){er.textContent='Expiry must be MM/YY';return}if(!/^\d{3,4}$/.test(f.cvv.value)){er.textContent='Invalid CVV';return}}
+if(f.pay.value=='upi'&&!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(f.upi.value.trim())){er.textContent='Enter a valid UPI ID';return}
+const items=D.cart.map(i=>{const x=D.foods.find(y=>y.id==i.id);return{id:x.id,n:x.n,e:x.e,pr:x.pr,k:x.k,p:x.p,c:x.c,f:x.f,q:i.q}});
+const sub=items.reduce((a,i)=>a+i.pr*i.q,0),o={id:'CM'+Math.floor(Math.random()*90000+10000),uid:u.id,items,total:Math.round(sub+40+sub*.05),st:0,date:new Date().toISOString(),addr:f.addr.value,pay:f.pay.value};
+D.orders.unshift(o);D.cart=[];save();toast('🎉 Order '+o.id+' placed!');go('orders')}
+const ST=['Placed','Preparing','On the way','Delivered'];
+let M={q:'',cat:'',veg:'',cu:'',mp:0,mk:2000},A='stats',EF=null;
+const sl=()=>{$('#sl').textContent=`Min protein ${M.mp}g · Max ${M.mk} kcal`};
+function lst(){const u=me();let a=D.foods.filter(f=>safe(f,u)&&dietOk(f,u)&&(!M.cat||f.cat==M.cat)&&(!M.cu||(f.cu||'Continental')==M.cu)&&(!M.veg||(M.veg=='v')==f.v)&&f.p>=M.mp&&f.k<=M.mk&&(f.n+f.ing).toLowerCase().includes(M.q.toLowerCase()));
+const hid=D.foods.length-D.foods.filter(f=>safe(f,u)&&dietOk(f,u)).length;
+$('#list').innerHTML=(hid&&u?`<p class="col-span-full text-sm m">🛡 ${hid} item(s) hidden by your allergy/diet profile.</p>`:'')+(a.map(fcard).join('')||'<p class="m">No meals match.</p>')}
+// ---- pages
+const P={
+home(){return`<section class="hero"><div><h1>Order what your body is asking for.</h1><p>Set your calorie, protein and allergy limits once. Every meal on the menu is filtered to fit them.</p><div class="mt-7 flex gap-3 flex-wrap"><a href="#menu" class="btn">Browse the menu</a><a href="#nutrition" class="btn o">Set my goals</a></div></div>
+${(f=>`<div class="card plate"><div class="em rounded-2xl" style="background-color:${tint(f.cat)};border-radius:16px;--r:52px;height:150px;font-size:4.2rem">${f.e}</div><div class="flex justify-between mt-3"><b class="f">${E(f.n)}</b><b class="f" style="color:var(--acc)">${fm(f.pr)}</b></div><div class="space-y-2 mt-3 text-xs">${[['Protein',f.p,60,'var(--pri)'],['Carbs',f.c,100,'#E9B72F'],['Fat',f.f,40,'var(--acc)']].map(m=>`<div class="flex items-center gap-3"><span class="m w-12">${m[0]}</span><div class="flex-1">${bar(m[1],m[2],m[3])}</div><b>${m[1]}g</b></div>`).join('')}</div><p class="text-xs m mt-3">🛡 Checked against your allergies before it reaches you.</p></div>`)(D.foods[0])}</section>
+<h2 class="text-3xl font-extrabold mt-14 mb-5">Popular right now</h2><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${D.foods.slice(0,4).map(fcard).join('')}</div>
+<div class="grid md:grid-cols-3 gap-8 mt-14">${[['Macro-matched','Every meal shows calories, protein, carbs and fat.'],['Allergy-safe','Meals with your allergens are never shown or recommended.'],['Tracked daily','See today’s intake against your goals on the dashboard.']].map(x=>`<div class="pt-4" style="border-top:2px solid var(--t)"><b class="f text-xl">${x[0]}</b><p class="m mt-1">${x[1]}</p></div>`).join('')}</div>`},
+login(){return auth('l')},signup(){return auth('s')},
+profile(){const u=me();if(!u)return need();return`<h1 class="text-2xl font-bold mb-4">My Profile</h1><form onsubmit="saveProf(event)" class="card p-5 max-w-lg space-y-3"><label>Name<input name="name" required minlength="2" value="${E(u.name)}"></label><label>Email<input value="${E(u.email)}" disabled></label><label>Phone<input name="phone" pattern="[0-9+ \\-]{7,15}" value="${E(u.phone||'')}"></label><label>Default address<textarea name="addr">${E(u.addr||'')}</textarea></label><div class="flex gap-2"><button class="btn">Save</button><a href="#nutrition" class="btn g">Edit nutrition profile</a></div></form>`},
+nutrition(){const u=me();if(!u)return need();const n=u.nu||{},o=(v,t,s)=>`<option value="${v}" ${s==v?'selected':''}>${t}</option>`;
+return`<h1 class="text-2xl font-bold mb-4">Nutrition Profile</h1><form onsubmit="saveNu(event)" class="card p-5 max-w-2xl space-y-4"><div class="grid grid-cols-2 gap-3">${[['k','Daily calories (kcal)',n.k||2000,1000,5000],['p','Protein (g)',n.p||100,20,400],['c','Carbs (g)',n.c||250,20,600],['f','Fat (g)',n.f||65,10,200]].map(x=>`<label>${x[1]}<input name="${x[0]}" type="number" required min="${x[3]}" max="${x[4]}" value="${x[2]}"></label>`).join('')}</div>
+<div class="grid sm:grid-cols-3 gap-3"><label>Food type<select name="veg">${o('nonveg','Non-vegetarian',n.veg)}${o('veg','Vegetarian',n.veg)}</select></label><label>Preference<select name="pref">${o('','No preference',n.pref)}${o('hp','High protein',n.pref)}${o('lc','Low carb',n.pref)}${o('lf','Low fat',n.pref)}</select></label><label>Goal<select name="goal">${o('maintain','Stay fit',n.goal)}${o('lose','Lose weight',n.goal)}${o('muscle','Build muscle',n.goal)}</select></label></div>
+<div><b>Allergies</b><div class="flex flex-wrap gap-2 mt-2">${ALG.map(a=>`<span class="chip ${(n.al||[]).includes(a)?'on':''}" data-a="${a}" onclick="this.classList.toggle('on')">${a}</span>`).join('')}</div></div><button class="btn">Save & see recommendations</button></form>`},
+menu(){return`<h1 class="text-2xl font-bold mb-4">Food Menu</h1><div class="card p-4 grid sm:grid-cols-5 gap-3 mb-4"><input placeholder="🔍 Search meals or ingredients" oninput="M.q=this.value;lst()" value="${E(M.q)}" class="sm:col-span-2"><select onchange="M.cat=this.value;lst()"><option value="">All categories</option>${D.cats.map(c=>`<option ${M.cat==c?'selected':''}>${E(c)}</option>`).join('')}</select><select onchange="M.veg=this.value;lst()"><option value="">Veg & Non-veg</option><option value="v">Veg</option><option value="n">Non-veg</option></select><label class="text-xs m"><span id="sl">Min protein ${M.mp}g · Max ${M.mk} kcal</span><input type="range" min="0" max="50" step="5" value="${M.mp}" oninput="M.mp=+this.value;sl();lst()"><input type="range" min="200" max="800" step="50" value="${M.mk}" oninput="M.mk=+this.value;sl();lst()"></label></div><div class="navl flex gap-2 overflow-x-auto pb-3">${['',...CUIS].map(c=>`<button class="chip whitespace-nowrap f ${M.cu==c?'on':''}" style="font-weight:700" data-c="${c}" onclick="M.cu=this.dataset.c;R()">${c||'All cuisines'}</button>`).join('')}</div><div class="navl flex gap-2 overflow-x-auto pb-2 mb-4">${['',...D.cats].map(c=>`<button class="chip whitespace-nowrap ${M.cat==c?'on':''}" data-c="${E(c)}" onclick="M.cat=this.dataset.c;R()">${c?E(c):'All'}</button>`).join('')}</div><div id="list" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>`},
+recs(){const u=me();if(!u)return need();if(!u.nu||!u.nu.k)return`<div class="card p-6">Set up your nutrition profile first. <a class="btn" href="#nutrition">Set up</a></div>`;const r=recs(u),i=intake(u),n=u.nu;
+return`<h1 class="text-2xl font-bold">Recommended for you</h1><p class="m mb-4">Based on ${n.k} kcal / ${n.p}g protein goals, ${n.veg=='veg'?'vegetarian':'any'} diet${al(u).length?', excluding '+al(u).join(', '):''}. Remaining today: ${Math.max(n.k-i.k,0)} kcal, ${Math.max(n.p-i.p,0)}g protein.</p><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${r.slice(0,8).map(fcard).join('')||'<p>No safe meals found.</p>'}</div>`},
+cart(){if(!D.cart.length)return`<div class="card p-8 text-center"><div class="text-5xl">🛒</div><p class="m my-3">Your cart is empty</p><a href="#menu" class="btn">Browse menu</a></div>`;const t=tot();
+return`<h1 class="text-2xl font-bold mb-4">Shopping Cart</h1><div class="grid md:grid-cols-3 gap-4"><div class="md:col-span-2 space-y-3">${D.cart.map(i=>{const f=D.foods.find(x=>x.id==i.id);return`<div class="card p-3 flex items-center gap-3"><span class="text-4xl">${f.e}</span><div class="flex-1"><b>${E(f.n)}</b><div class="text-xs m">${f.k} kcal · ${f.p}g protein · ${fm(f.pr)}</div></div><button class="btn o" onclick="qty(${f.id},-1)">−</button><b>${i.q}</b><button class="btn o" onclick="qty(${f.id},1)">+</button><button onclick="rm(${f.id})">🗑</button></div>`}).join('')}</div>${sum(t)}<a href="#checkout" class="btn mt-3 block text-center">Checkout</a></div>`},
+checkout(){const u=me();if(!u)return need();if(!D.cart.length)return P.cart();return`<h1 class="text-2xl font-bold mb-4">Checkout</h1><div class="grid md:grid-cols-3 gap-4"><form onsubmit="place(event)" class="md:col-span-2 card p-5 space-y-3"><label>Delivery address<textarea name="addr" required minlength="8">${E(u.addr||'')}</textarea></label><label>Payment<select name="pay" onchange="$('#cd').style.display=this.value=='card'?'block':'none';$('#up').style.display=this.value=='upi'?'block':'none'"><option value="card">Credit / debit card</option><option value="upi">UPI</option><option value="cod">Cash on delivery</option></select></label><div id="cd" class="space-y-2"><input name="num" placeholder="Card number (16 digits)" inputmode="numeric"><div class="grid grid-cols-2 gap-2"><input name="exp" placeholder="MM/YY"><input name="cvv" placeholder="CVV" inputmode="numeric"></div></div><div id="up" style="display:none"><input name="upi" placeholder="UPI ID (e.g. name@okbank)"></div><p id="err" class="text-red-500 text-sm"></p><button class="btn w-full">Place order</button></form><div>${sum(tot())}</div></div>`},
+orders(){const u=me();if(!u)return need();const o=D.orders.filter(x=>x.uid==u.id);return`<h1 class="text-2xl font-bold mb-4">My Orders</h1>${o.map(x=>`<div class="card p-4 mb-3"><div class="flex justify-between flex-wrap"><b>#${x.id}</b><span class="m text-sm">${new Date(x.date).toLocaleString()}</span><b class="text-orange-500">${fm(x.total)}</b></div><p class="text-sm m my-2">${x.items.map(i=>i.e+' '+E(i.n)+' ×'+i.q).join(', ')}</p><div class="flex gap-1">${ST.map((s,i)=>`<div class="flex-1 text-center text-xs"><div class="bar"><i style="width:${i<=x.st?100:0}%;background:#1F7A4D"></i></div>${s}</div>`).join('')}</div></div>`).join('')||'<p class="m">No orders yet.</p>'}`},
+dashboard(){const u=me();if(!u)return need();const n=u.nu||{},t={k:n.k||2000,p:n.p||100,c:n.c||250,f:n.f||65},i=intake(u),ms=[['Calories',i.k,t.k,'kcal','#F0562B'],['Protein',i.p,t.p,'g','#1F7A4D'],['Carbs',i.c,t.c,'g','#eab308'],['Fat',i.f,t.f,'g','#ef4444']];
+const cal=i.p*4+i.c*4+i.f*9||1,pc=[i.p*4/cal,i.c*4/cal,i.f*9/cal],R=50,C=2*Math.PI*R;let off=0;
+const arcs=pc.map((v,j)=>{const s=`<circle r="${R}" cx="70" cy="70" fill="none" stroke-width="22" stroke="${ms[j+1][4]}" stroke-dasharray="${v*C} ${C}" stroke-dashoffset="${-off*C}" transform="rotate(-90 70 70)"/>`;off+=v;return s}).join('');
+return`<h1 class="text-2xl font-bold mb-4">Nutrition Dashboard</h1><div class="grid md:grid-cols-3 gap-4"><div class="card p-5 md:col-span-2 space-y-4">${ms.map(m=>`<div><div class="flex justify-between text-sm"><b>${m[0]}</b><span>${Math.round(m[1])} / ${m[2]} ${m[3]}</span></div>${bar(m[1],m[2],m[4])}</div>`).join('')}<p class="text-xs m">Counts meals ordered today.</p></div><div class="card p-5 text-center"><b>Macro split (today)</b><svg viewBox="0 0 140 140" class="mx-auto w-40"><circle r="${R}" cx="70" cy="70" fill="none" stroke="var(--b)" stroke-width="22"/>${i.k?arcs:''}</svg><div class="text-xs"><span style="color:#1F7A4D">● Protein ${Math.round(pc[0]*100)}%</span> <span style="color:#eab308">● Carbs ${Math.round(pc[1]*100)}%</span> <span style="color:#ef4444">● Fat ${Math.round(pc[2]*100)}%</span></div></div></div>
+${n.k?`<h2 class="text-xl font-bold mt-6 mb-3">Recommended meals</h2><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${recs(u).slice(0,4).map(fcard).join('')}</div>`:'<a class="btn mt-4 inline-block" href="#nutrition">Set your goals</a>'}<h2 class="text-xl font-bold mt-6 mb-3">Recent orders</h2>${D.orders.filter(o=>o.uid==u.id).slice(0,3).map(o=>`<div class="card p-3 mb-2 text-sm">#${o.id} · ${ST[o.st]} · ${fm(o.total)}</div>`).join('')||'<p class="m">None yet.</p>'}`},
+about(){return`<div class="card p-6 max-w-2xl"><h1 class="text-2xl font-bold mb-2">About ChefMate</h1><p class="m">ChefMate combines food delivery with personal nutrition tracking. We believe you should choose meals by what your body needs — protein goals, calories, diet and, above all, your allergies. Meals containing your registered allergens are never shown or recommended.</p></div>`},
+contact(){return`<div class="card p-6 max-w-lg"><h1 class="text-2xl font-bold mb-3">Contact Us</h1><form onsubmit="event.preventDefault();this.reset();toast('Message sent ✓')" class="space-y-3"><input required placeholder="Name"><input type="email" required placeholder="Email"><textarea required minlength="10" placeholder="Message"></textarea><button class="btn">Send</button></form><p class="m text-sm mt-3">hello@chefmate.app</p></div>`},
+admin(){return adm()}};
+function auth(m){const s=m=='s';return`<div class="card p-6 max-w-sm mx-auto"><h1 class="text-2xl font-bold mb-3">${s?'Create account':'Welcome back'}</h1><form onsubmit="doAuth(event,'${m}')" class="space-y-3">${s?'<input name="name" required minlength="2" placeholder="Full name">':''}<input name="email" type="email" required placeholder="Email"><input name="pw" type="password" required minlength="${s?8:1}" placeholder="Password${s?' (8+ chars)':''}"><p id="err" class="text-red-500 text-sm"></p><button class="btn w-full">${s?'Sign up':'Login'}</button></form><p class="text-sm m mt-3">${s?'Have an account? <a class="text-orange-500" href="#login">Login</a>':'New here? <a class="text-orange-500" href="#signup">Sign up</a><br>Admin: admin@chefmate.com / Admin@123'}</p></div>`}
+const need=()=>`<div class="card p-6 text-center">Please <a class="text-orange-500 font-bold" href="#login">log in</a> to continue.</div>`;
+const tot=()=>{const s=D.cart.reduce((a,i)=>a+D.foods.find(x=>x.id==i.id).pr*i.q,0);return{s,d:40,t:s*.05,g:s+40+s*.05}};
+const sum=t=>`<div class="card p-4 space-y-1 text-sm"><b>Order summary</b><div class="flex justify-between"><span>Subtotal</span>${fm(t.s)}</div><div class="flex justify-between"><span>Delivery</span>${fm(t.d)}</div><div class="flex justify-between"><span>GST (5%)</span>${fm(t.t)}</div><div class="flex justify-between font-bold text-lg"><span>Total</span>${fm(t.g)}</div></div>`;
+function food(id){const f=D.foods.find(x=>x.id==id);if(!f)return'<p>Not found</p>';const ok=safe(f,me());return`<a href="#menu" class="m">← Menu</a><div class="card overflow-hidden mt-2 max-w-2xl"><div class="em" style="height:200px;font-size:6rem;--r:80px;background-color:${tint(f.cat)}">${f.e}</div><div class="p-5 space-y-3"><div class="flex justify-between"><h1 class="text-2xl font-bold">${E(f.n)}</h1><b class="text-orange-500 text-xl">${fm(f.pr)}</b></div><p class="m">${vtag(f)} · ${E(f.cat)}</p>${[['Calories',f.k,900,'kcal','#F0562B'],['Protein',f.p,60,'g','#1F7A4D'],['Carbs',f.c,100,'g','#eab308'],['Fat',f.f,40,'g','#ef4444']].map(m=>`<div><div class="flex justify-between text-sm"><b>${m[0]}</b>${m[1]} ${m[3]}</div>${bar(m[1],m[2],m[4])}</div>`).join('')}<p><b>Ingredients:</b> ${E(f.ing)}</p><p><b>Allergens:</b> ${f.al.length?f.al.map(E).join(', '):'None listed'}</p>${ok?`<button class="btn" onclick="add(${f.id})">Add to cart</button>`:'<p class="text-red-500 font-bold">⚠ Contains an allergen from your profile — cannot be ordered.</p>'}</div></div>`}
+// ---- admin
+function adm(){const u=me();if(!u||!u.admin)return'<div class="card p-6">Admin access only.</div>';const tabs=['stats','foods','categories','orders','users'];
+const rev=D.orders.reduce((a,o)=>a+o.total,0);let b='';
+if(A=='stats'){const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5),s=D.orders.filter(o=>new Date(o.date).toDateString()==d.toDateString()).reduce((a,o)=>a+o.total,0);return[d.toLocaleDateString(undefined,{weekday:'short'}),s]}),mx=Math.max(...days.map(d=>d[1]),1);
+const cnt={};D.orders.forEach(o=>o.items.forEach(i=>cnt[i.n]=(cnt[i.n]||0)+i.q));const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+b=`<div class="grid grid-cols-3 gap-3 mb-4">${[['Revenue',fm(rev)],['Orders',D.orders.length],['Customers',D.users.length-1]].map(x=>`<div class="card p-4"><div class="m text-sm">${x[0]}</div><b class="text-2xl">${x[1]}</b></div>`).join('')}</div><div class="card p-4"><b>Sales – last 7 days</b><div class="flex items-end gap-2 h-40 mt-2">${days.map(d=>`<div class="flex-1 text-center text-xs"><div style="height:${d[1]/mx*110}px;background:#F0562B;border-radius:6px 6px 0 0"></div>${d[0]}<br>${fm(d[1])}</div>`).join('')}</div></div><div class="card p-4 mt-4"><b>Top sellers</b>${top.map(t=>`<div class="text-sm">${E(t[0])} — ${t[1]} sold</div>`).join('')||'<p class="m text-sm">No sales yet</p>'}</div>`}
+if(A=='foods'){const f=EF||{n:'',cat:D.cats[0],e:'🍽',v:1,k:0,p:0,c:0,f:0,ing:'',al:[],pr:0};b=`<form onsubmit="svFood(event)" class="card p-4 grid sm:grid-cols-4 gap-2 mb-4"><input name="n" required placeholder="Name" value="${E(f.n)}"><select name="cat">${D.cats.map(c=>`<option ${c==f.cat?'selected':''}>${E(c)}</option>`).join('')}</select><select name="cu">${CUIS.map(c=>`<option ${c==(f.cu||'Continental')?'selected':''}>${c}</option>`).join('')}</select><input name="e" placeholder="Emoji" value="${E(f.e)}"><select name="v"><option value="1" ${f.v?'selected':''}>Veg</option><option value="0" ${f.v?'':'selected'}>Non-veg</option></select>${['k','p','c','f','pr'].map(k=>`<input name="${k}" type="number" step="any" min="0" required placeholder="${k=='pr'?'Price (₹)':k=='k'?'kcal':k+' (g)'}" value="${f[k]}">`).join('')}<input name="ing" class="sm:col-span-2" required placeholder="Ingredients (comma separated)" value="${E(f.ing)}"><input name="al" class="sm:col-span-3" placeholder="Allergens e.g. Milk,Gluten" value="${E(f.al.join(','))}"><button class="btn">${EF?'Update':'Add'} food</button></form>${D.foods.map(x=>`<div class="card p-2 mb-2 flex items-center gap-2 text-sm"><span class="text-2xl">${x.e}</span><b class="flex-1">${E(x.n)}</b><span class="m">${x.k}kcal ${x.p}p</span><button class="btn o" onclick="EF=D.foods.find(y=>y.id==${x.id});R()">Edit</button><button onclick="if(confirm('Delete?')){D.foods=D.foods.filter(y=>y.id!=${x.id});save();R()}">🗑</button></div>`).join('')}`}
+if(A=='categories')b=`<form onsubmit="event.preventDefault();const v=this.c.value.trim();if(v&&!D.cats.includes(v)){D.cats.push(v);save();R()}" class="flex gap-2 mb-3"><input name="c" placeholder="New category"><button class="btn">Add</button></form>${D.cats.map(c=>`<div class="card p-2 mb-2 flex justify-between"><span>${E(c)} <span class="m text-xs">(${D.foods.filter(f=>f.cat==c).length} items)</span></span><button onclick="D.cats=D.cats.filter(x=>x!='${E(c)}');save();R()">🗑</button></div>`).join('')}`;
+if(A=='orders')b=D.orders.map(o=>`<div class="card p-3 mb-2 text-sm flex flex-wrap gap-2 items-center justify-between"><b>#${o.id}</b><span>${E((D.users.find(u=>u.id==o.uid)||{}).name)}</span><span>${fm(o.total)}</span><select style="width:auto" onchange="D.orders.find(x=>x.id=='${o.id}').st=+this.value;save();toast('Status updated')">${ST.map((s,i)=>`<option value="${i}" ${o.st==i?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')||'<p class="m">No orders.</p>';
+if(A=='users')b=D.users.map(x=>`<div class="card p-3 mb-2 text-sm flex justify-between items-center"><span><b>${E(x.name)}</b> · ${E(x.email)} ${x.admin?'· admin':''}</span>${x.admin?'':`<button onclick="if(confirm('Delete user?')){D.users=D.users.filter(y=>y.id!=${x.id});save();R()}">🗑</button>`}</div>`).join('');
+return`<h1 class="text-2xl font-bold mb-3">Admin Dashboard</h1><div class="flex gap-2 mb-4 flex-wrap">${tabs.map(t=>`<button class="chip ${A==t?'on':''}" onclick="A='${t}';EF=null;R()">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>${b}`}
+function svFood(e){e.preventDefault();const f=e.target,g=n=>f[n].value,o={cu:g('cu'),n:g('n').trim(),cat:g('cat'),e:g('e')||'🍽',v:g('v')=='1',k:+g('k'),p:+g('p'),c:+g('c'),f:+g('f'),pr:+g('pr'),ing:g('ing'),al:g('al').split(',').map(s=>s.trim()).filter(Boolean)};
+if(EF)Object.assign(EF,o);else D.foods.push({id:Date.now(),...o});EF=null;save();toast('Saved ✓');R()}
+function R(){const h=(location.hash||'#home').slice(1);const u0=me(),c0=D.cart.length;D.cart=D.cart.filter(i=>{const f=D.foods.find(x=>x.id==i.id);return f&&safe(f,u0)});if(D.cart.length<c0){save();toast('Removed unavailable items from your cart')}nav();const a=$('#app');let r=h.startsWith('food-')?food(h.slice(5)):(P[h]||P.home)();a.innerHTML=r;a.classList.remove('pg');void a.offsetWidth;a.classList.add('pg');if(h=='menu')lst();scrollTo(0,0)}
+addEventListener('hashchange',R);addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)setTimeout(R,30)});R();
+</script></body></html>
