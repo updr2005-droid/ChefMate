@@ -1,1 +1,1 @@
-# ChefMate
+ChefMate is a smart food ordering platform that allows users to customize their meals based on nutritional requirements, fitness goals, and dietary preferences. Users can select their desired protein, calories, and nutrients while also specifying food allergies and ingredients they need to avoid. ChefMate makes healthy, personalized food ordering convenient and accessible.
